@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_25190df1358c6bb87431027b62327497 {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+<div id="hackney-legend" style="
+    position: fixed;
+    bottom: 25px;
+    left: 25px;
+    z-index: 9999;
+    background-color: white;
+    padding: 13px 15px;
+    border: 1px solid #d0d7de;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    font-family: Arial, sans-serif;
+    font-size: 12.5px;
+    line-height: 1.45;
+    max-width: 270px;
+    color: #1f2328;
+">
+    <div style="font-size: 14px; font-weight: bold; margin-bottom: 2px;">
+        Hackney Nightlife Licences
+    </div>
+    <div style="font-size: 11.5px; color: #57606a; margin-bottom: 10px;">
+        Active council applications (32 mapped venues)
+    </div>
+
+    <div style="margin-bottom: 7px;">
+        <span style="color: green; font-size: 14px;">●</span>
+        <b>New Licence (16)</b><br>
+        <span style="color: #57606a; font-size: 11.5px; padding-left: 15px; display: inline-block;">
+            New venue applying for alcohol/music
+        </span>
+    </div>
+
+    <div style="margin-bottom: 7px;">
+        <span style="color: blue; font-size: 14px;">●</span>
+        <b>Hours or Rule Change (13)</b><br>
+        <span style="color: #57606a; font-size: 11.5px; padding-left: 15px; display: inline-block;">
+            Existing venue changing hours or terms
+        </span>
+    </div>
+
+    <div style="margin-bottom: 7px;">
+        <span style="color: red; font-size: 14px;">●</span>
+        <b>Licence Review (3)</b><br>
+        <span style="color: #57606a; font-size: 11.5px; padding-left: 15px; display: inline-block;">
+            Formal review over noise, safety or rules
+        </span>
+    </div>
+
+    <div>
+        <span style="color: gray; font-size: 14px;">●</span>
+        <b>Other Notice (0)</b><br>
+        <span style="color: #57606a; font-size: 11.5px; padding-left: 15px; display: inline-block;">
+            Other minor or special applications
+        </span>
+    </div>
+
+    <div style="margin-top: 10px; padding-top: 8px; border-top: 1px solid #eaeef2; font-size: 11px; color: #57606a;">
+        Tip: Click any dot to see venue & hours.
+    </div>
+</div>
+    
+            <div class="folium-map" id="map_25190df1358c6bb87431027b62327497" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_25190df1358c6bb87431027b62327497 = L.map(
+                "map_25190df1358c6bb87431027b62327497",
+                {
+                    center: [51.545, -0.055],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 13,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_06101517e5479419d66dea75de97f832 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_06101517e5479419d66dea75de97f832.addTo(map_25190df1358c6bb87431027b62327497);
+        
+    
+            var circle_marker_726c605d39344571e1a00b4d049aa839 = L.circleMarker(
+                [51.548037, -0.072722],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 2}
+            ).addTo(map_25190df1358c6bb87431027b62327497);
+        
+    
+        var popup_b08dc1a87e3e5334c64d0d223e4902a0 = L.popup({
+  "maxWidth": 360,
+});
+
+        
+            
+                var html_1eb96e12f83998371841a54f637e2466 = $(`<div id="html_1eb96e12f83998371841a54f637e2466" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial, sans-serif; font-size: 13px; line-height: 1.45; max-height: 270px; overflow-y: auto; padding-right: 4px;">         <div style="font-size: 15px; font-weight: bold; color: #111;">Malali Restaurant</div>         <div style="color: green; font-weight: bold; margin-bottom: 8px;">New Licence</div>          <b>Applicant:</b> Alali Karen Abara<br>         <b>Location:</b> Dalston (E8 2NR)<br>         <b>Date Received:</b> 31/07/2026<br><b>Last Date of Representation:</b> 28/08/2026<br><b>Status:</b> Pending<br>         <hr style="border: 0; border-top: 1px solid #eee; margin: 8px 0;">          <b>Activities:</b> Alcohol (On-Sales), Late Night Refreshment<br>         <b>Hours Mentioned:</b> 23:00 to 00:00, 10:00 to 00:00<br>          <details style="margin-top: 8px; color: #444;">             <summary style="cursor: pointer; font-weight: bold; color: #0066cc;">Read full legal notice</summary>             <div style="margin-top: 6px; font-size: 12px; color: #333;">Application for a premises licence for late night refreshment from 23:00 to 00:00 Mon to Sun and to authorise sale by retail of alcohol for consumption on the premises from 10:00 to 00:00 Mon to Sun.</div>         </details>     </div>     </div>`)[0];
+                popup_b08dc1a87e3e5334c64d0d223e4902a0.setContent(html_1eb96e12f83998371841a54f637e2466);
+            
+        
+
+        circle_marker_726c605d39344571e1a00b4d049aa839.bindPopup(popup_b08dc1a87e3e5334c64d0d223e4902a0)
+        ;
+
+        
+    
+    
+            circle_marker_726c605d39344571e1a00b4d049aa839.bindTooltip(
+                `<div>
+                     Malali Restaurant (New Licence)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e3a1d7be14e5aa333e75481e3626be41 = L.circleMarker(
+                [51.543331, -0.075849],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 2}
+            ).addTo(map_25190df1358c6bb87431027b62327497);
+        
+    
+        var popup_7fe614f23b62395b00bbec285921f972 = L.popup({
+  "maxWidth": 360,
+});
+
+        
+            
+                var html_e0da8d99387d00b105fbd75aadb8ec13 = $(`<div id="html_e0da8d99387d00b105fbd75aadb8ec13" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial, sans-serif; font-size: 13px; line-height: 1.45; max-height: 270px; overflow-y: auto; padding-right: 4px;">         <div style="font-size: 15px; font-weight: bold; color: #111;">508 Kingsland Road</div>         <div style="color: green; font-weight: bold; margin-bottom: 8px;">New Licence</div>          <b>Applicant:</b> Three Sheets Bars ltd<br>         <b>Location:</b> London Fields (E8 4AE)<br>         <b>Date Received:</b> 07/09/2026<br><b>Last Date of Representation:</b> 15/10/2026<br><b>Status:</b> Approved<br>         <hr style="border: 0; border-top: 1px solid #eee; margin: 8px 0;">          <b>Activities:</b> Alcohol (On & Off Premises), Recorded Music, Live Music, Late Night Refreshment<br>         <b>Hours Mentioned:</b> 12:00 to 00:00<br>          <details style="margin-top: 8px; color: #444;">             <summary style="cursor: pointer; font-weight: bold; color: #0066cc;">Read full legal notice</summary>             <div style="margin-top: 6px; font-size: 12px; color: #333;">Application for a premises licence for live music from 12:00 to 00:00 Mon to Sun, recorded music and to authorise the sale by retail of alcohol for consumption on and off the premises from 12:00 to 01:00am Mon to Sun and late night refreshment from 23:00 to 01:00am Mon to Sun.</div>         </details>     </div>     </div>`)[0];
+                popup_7fe614f23b62395b00bbec285921f972.setContent(html_e0da8d99387d00b105fbd75aadb8ec13);
+            
+        
+
+        circle_marker_e3a1d7be14e5aa333e75481e3626be41.bindPopup(popup_7fe614f23b62395b00bbec285921f972)
+        ;
+
+        
+    
+    
+            circle_marker_e3a1d7be14e5aa333e75481e3626be41.bindTooltip(
+                `<div>
+                     508 Kingsland Road (New Licence)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_bcb9960a24e14e8b3549cb65398f8100 = L.circleMarker(
+                [51.546382, -0.073297],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 2}
+            ).addTo(map_25190df1358c6bb87431027b62327497);
+        
+    
+        var popup_82c4a231372a29d6def3a6e8cd040509 = L.popup({
+  "maxWidth": 360,
+});
+
+        
+            
+                var html_29f53780da3645a267bd4879a8cfefee = $(`<div id="html_29f53780da3645a267bd4879a8cfefee" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial, sans-serif; font-size: 13px; line-height: 1.45; max-height: 270px; overflow-y: auto; padding-right: 4px;">         <div style="font-size: 15px; font-weight: bold; color: #111;">H J Aris</div>         <div style="color: green; font-weight: bold; margin-bottom: 8px;">New Licence</div>          <b>Applicant:</b> Hackney Treasure Trove Ltd<br>         <b>Location:</b> Dalston (E8 3DF)<br>         <b>Date Received:</b> 07/09/2026<br><b>Last Date of Representation:</b> 01/11/2026<br><b>Status:</b> Approved<br>         <hr style="border: 0; border-top: 1px solid #eee; margin: 8px 0;">          <b>Activities:</b> Alcohol (On & Off Premises), Recorded Music, Late Night Refreshment<br>         <b>Hours Mentioned:</b> 23:00 to 23:30, 23:00 to 00:30, 11:00 to 23:30<br>          <details style="margin-top: 8px; color: #444;">             <summary style="cursor: pointer; font-weight: bold; color: #0066cc;">Read full legal notice</summary>             <div style="margin-top: 6px; font-size: 12px; color: #333;">Application for a premises licence for recorded music from 23:00 to 23:30 Sun to Wed, 23:00 to 01:00am Thur and from 23:00 to 02:00am Fri and Sat, late night refreshment from 23:00 to 23:30 Sun to Wed, 23:00 to 00:30 Thur and from 23:00 to 02:00am Fri and Sat and to authorise the sale by retail of alcohol for consumption on and off the premises from 11:00 to 23:30 Sun to Wed, 11:00 to 01:00am Thur and from 11:00 to 02:00am Fri and Sat.</div>         </details>     </div>     </div>`)[0];
+                popup_82c4a231372a29d6def3a6e8cd040509.setContent(html_29f53780da3645a267bd4879a8cfefee);
+            
+        
+
+        circle_marker_bcb9960a24e14e8b3549cb65398f8100.bindPopup(popup_82c4a231372a29d6def3a6e8cd040509)
+        ;
+
+        
+    
+    
+            circle_marker_bcb9960a24e14e8b3549cb65398f8100.bindTooltip(
+                `<div>
+                     H J Aris (New Licence)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4ca470071346c92dbb8fec9d22ac6cd4 = L.circleMarker(
+                [51.54545, -0.083317],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 2}
+            ).addTo(map_25190df1358c6bb87431027b62327497);
+        
+    
+        var popup_3d692995fa9299bb49fe897d3362ee54 = L.popup({
+  "maxWidth": 360,
+});
+
+        
+            
+                var html_eba427386e73fce90d4f140947a112d0 = $(`<div id="html_eba427386e73fce90d4f140947a112d0" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial, sans-serif; font-size: 13px; line-height: 1.45; max-height: 270px; overflow-y: auto; padding-right: 4px;">         <div style="font-size: 15px; font-weight: bold; color: #111;">Mira Food Store</div>         <div style="color: blue; font-weight: bold; margin-bottom: 8px;">Variation (Hours/Terms)</div>          <b>Applicant:</b> Ms Zehra Mamali<br>         <b>Location:</b> De Beauvoir (N1 3HU)<br>         <b>Date Received:</b> 14/09/2026<br><b>Last Date of Representation:</b> 12/10/2026<br><b>Status:</b> Pending<br>         <hr style="border: 0; border-top: 1px solid #eee; margin: 8px 0;">          <b>Activities:</b> Alcohol (On-Sales)<br>         <b>Hours Mentioned:</b> 11:00 to 23:00<br>          <details style="margin-top: 8px; color: #444;">             <summary style="cursor: pointer; font-weight: bold; color: #0066cc;">Read full legal notice</summary>             <div style="margin-top: 6px; font-size: 12px; color: #333;">Application for a variation of premises licence to include sale by retail of alcohol for consumption on the premises from 11:00 to 23:00 Mon to Sun.</div>         </details>     </div>     </div>`)[0];
+                popup_3d692995fa9299bb49fe897d3362ee54.setContent(html_eba427386e73fce90d4f140947a112d0);
+            
+        
+
+        circle_marker_4ca470071346c92dbb8fec9d22ac6cd4.bindPopup(popup_3d692995fa9299bb49fe897d3362ee54)
+        ;
+
+        
+    
+    
+            circle_marker_4ca470071346c92dbb8fec9d22ac6cd4.bindTooltip(
+                `<div>
+                     Mira Food Store (Variation (Hours/Terms))
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_dd66c77b88d1cc5155764f44c7633c84 = L.circleMarker(
+                [51.557358, -0.073598],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 2}
+            ).addTo(map_25190df1358c6bb87431027b62327497);
+        
+    
+        var popup_ca23b0704caf596bb1731a9c7c61b091 = L.popup({
+  "maxWidth": 360,
+});
+
+        
+            
+                var html_29b1c1302ad3dbb12ceea5b40f8650e5 = $(`<div id="html_29b1c1302ad3dbb12ceea5b40f8650e5" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial, sans-serif; font-size: 13px; line-height: 1.45; max-height: 270px; overflow-y: auto; padding-right: 4px;">         <div style="font-size: 15px; font-weight: bold; color: #111;">Tenma</div>         <div style="color: green; font-weight: bold; margin-bottom: 8px;">New Licence</div>          <b>Applicant:</b> Rintaro Makata<br>         <b>Location:</b> Stoke Newington (N16 7QA)<br>         <b>Date Received:</b> 21/09/2026<br><b>Last Date of Representation:</b> 19/10/2026<br><b>Status:</b> Approved<br>         <hr style="border: 0; border-top: 1px solid #eee; margin: 8px 0;">          <b>Activities:</b> Alcohol (On & Off Premises)<br>         <b>Hours Mentioned:</b> 11:00 to 23:00<br>          <details style="margin-top: 8px; color: #444;">             <summary style="cursor: pointer; font-weight: bold; color: #0066cc;">Read full legal notice</summary>             <div style="margin-top: 6px; font-size: 12px; color: #333;">Application for a premises licence to authorise the sale by retail of alcohol for consumption on and off the premises from 11:00 to 23:00 Mon to Sun.</div>         </details>     </div>     </div>`)[0];
+                popup_ca23b0704caf596bb1731a9c7c61b091.setContent(html_29b1c1302ad3dbb12ceea5b40f8650e5);
+            
+        
+
+        circle_marker_dd66c77b88d1cc5155764f44c7633c84.bindPopup(popup_ca23b0704caf596bb1731a9c7c61b091)
+        ;
+
+        
+    
+    
+            circle_marker_dd66c77b88d1cc5155764f44c7633c84.bindTooltip(
+                `<div>
+                     Tenma (New Licence)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_747c0f457673140e521ddb65c073478e = L.circleMarker(
+                [51.539435, -0.058794],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 2}
+            ).addTo(map_25190df1358c6bb87431027b62327497);
+        
+    
+        var popup_4618d64a18c302384d8d491ffbb7bf49 = L.popup({
+  "maxWidth": 360,
+});
+
+        
+            
+                var html_bc720269f411f83a5c4bd5c92d6ab4a0 = $(`<div id="html_bc720269f411f83a5c4bd5c92d6ab4a0" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial, sans-serif; font-size: 13px; line-height: 1.45; max-height: 270px; overflow-y: auto; padding-right: 4px;">         <div style="font-size: 15px; font-weight: bold; color: #111;">The BBE Store</div>         <div style="color: red; font-weight: bold; margin-bottom: 8px;">Licence Review</div>          <b>Applicant:</b> Dadds LLP on behalf of Fabrik Residents<br>         <b>Location:</b> London Fields (E8 3SB)<br>         <b>Date Received:</b> 25/09/2026<br><b>Last Date of Representation:</b> 23/10/2026<br><b>Status:</b> Pending<br>         <hr style="border: 0; border-top: 1px solid #eee; margin: 8px 0;">          <b>Activities:</b> Licence Review Hearing<br>                   <details style="margin-top: 8px; color: #444;">             <summary style="cursor: pointer; font-weight: bold; color: #0066cc;">Read full legal notice</summary>             <div style="margin-top: 6px; font-size: 12px; color: #333;">Application to review the premises licence on the grounds of the prevention of crime and disorder and the prevention of public nuisance.</div>         </details>     </div>     </div>`)[0];
+                popup_4618d64a18c302384d8d491ffbb7bf49.setContent(html_bc720269f411f83a5c4bd5c92d6ab4a0);
+            
+        
+
+        circle_marker_747c0f457673140e521ddb65c073478e.bindPopup(popup_4618d64a18c302384d8d491ffbb7bf49)
+        ;
+
+        
+    
+    
+            circle_marker_747c0f457673140e521ddb65c073478e.bindTooltip(
+                `<div>
+                     The BBE Store (Licence Review)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9b9d6646c609205343bf445c959da132 = L.circleMarker(
+                [51.539399, -0.056647],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 2}
+            ).addTo(map_25190df1358c6bb87431027b62327497);
+        
+    
+        var popup_27dd01b609d59a365f94b12bde42b901 = L.popup({
+  "maxWidth": 360,
+});
+
+        
+            
+                var html_1e91821b6c3714035030c124f6713eb2 = $(`<div id="html_1e91821b6c3714035030c124f6713eb2" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial, sans-serif; font-size: 13px; line-height: 1.45; max-height: 270px; overflow-y: auto; padding-right: 4px;">         <div style="font-size: 15px; font-weight: bold; color: #111;">Mare Street Wine</div>         <div style="color: blue; font-weight: bold; margin-bottom: 8px;">Variation (Hours/Terms)</div>          <b>Applicant:</b> Handan Sari<br>         <b>Location:</b> London Fields (E8 3RH)<br>         <b>Date Received:</b> 02/10/2026<br><b>Last Date of Representation:</b> 30/10/2026<br><b>Status:</b> Pending<br>         <hr style="border: 0; border-top: 1px solid #eee; margin: 8px 0;">          <b>Activities:</b> Alcohol<br>                   <details style="margin-top: 8px; color: #444;">             <summary style="cursor: pointer; font-weight: bold; color: #0066cc;">Read full legal notice</summary>             <div style="margin-top: 6px; font-size: 12px; color: #333;">Application for a variation of premises licence to extend sale by retail of alcohol from 02:00am to 05:00am Fri and Sat.</div>         </details>     </div>     </div>`)[0];
+                popup_27dd01b609d59a365f94b12bde42b901.setContent(html_1e91821b6c3714035030c124f6713eb2);
+            
+        
+
+        circle_marker_9b9d6646c609205343bf445c959da132.bindPopup(popup_27dd01b609d59a365f94b12bde42b901)
+        ;
+
+        
+    
+    
+            circle_marker_9b9d6646c609205343bf445c959da132.bindTooltip(
+                `<div>
+                     Mare Street Wine (Variation (Hours/Terms))
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_dc2bed15a402bbb2e9bb6685e766d91c = L.circleMarker(
+                [51.546827, -0.049047],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 2}
+            ).addTo(map_25190df1358c6bb87431027b62327497);
+        
+    
+        var popup_5f776b94fa6f4d03223f802ddaaa6e36 = L.popup({
+  "maxWidth": 360,
+});
+
+        
+            
+                var html_711c2bba10486f205d5fedd552e8b15c = $(`<div id="html_711c2bba10486f205d5fedd552e8b15c" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial, sans-serif; font-size: 13px; line-height: 1.45; max-height: 270px; overflow-y: auto; padding-right: 4px;">         <div style="font-size: 15px; font-weight: bold; color: #111;">177 Morning Lane</div>         <div style="color: blue; font-weight: bold; margin-bottom: 8px;">Variation (Hours/Terms)</div>          <b>Applicant:</b> Jonathan Richard Kaye<br>         <b>Location:</b> Homerton (E9 6LH)<br>         <b>Date Received:</b> 02/10/2026<br><b>Last Date of Representation:</b> 05/11/2026<br><b>Status:</b> Approved<br>         <hr style="border: 0; border-top: 1px solid #eee; margin: 8px 0;">          <b>Activities:</b> Alcohol<br>         <b>Hours Mentioned:</b> 12:00 to 22:00, 12:00 to 23:00<br>          <details style="margin-top: 8px; color: #444;">             <summary style="cursor: pointer; font-weight: bold; color: #0066cc;">Read full legal notice</summary>             <div style="margin-top: 6px; font-size: 12px; color: #333;">Application for a variation of premises licence to extend sale by retail of alcohol from 12:00 to 22:00 Sun to Tue, 12:00 to 23:00 Wed and from 12:00 to 01:00am Thur to Sat.</div>         </details>     </div>     </div>`)[0];
+                popup_5f776b94fa6f4d03223f802ddaaa6e36.setContent(html_711c2bba10486f205d5fedd552e8b15c);
+            
+        
+
+        circle_marker_dc2bed15a402bbb2e9bb6685e766d91c.bindPopup(popup_5f776b94fa6f4d03223f802ddaaa6e36)
+        ;
+
+        
+    
+    
+            circle_marker_dc2bed15a402bbb2e9bb6685e766d91c.bindTooltip(
+                `<div>
+                     177 Morning Lane (Variation (Hours/Terms))
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d2fe81843526767be1370d30f1892e92 = L.circleMarker(
+                [51.547278, -0.075783],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 2}
+            ).addTo(map_25190df1358c6bb87431027b62327497);
+        
+    
+        var popup_73f231b8a0a135de498a544bd8781948 = L.popup({
+  "maxWidth": 360,
+});
+
+        
+            
+                var html_6e8c600b8fc3c54fdb7d90ff1087583e = $(`<div id="html_6e8c600b8fc3c54fdb7d90ff1087583e" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial, sans-serif; font-size: 13px; line-height: 1.45; max-height: 270px; overflow-y: auto; padding-right: 4px;">         <div style="font-size: 15px; font-weight: bold; color: #111;">The Sushi Co-Dalston</div>         <div style="color: green; font-weight: bold; margin-bottom: 8px;">New Licence</div>          <b>Applicant:</b> The Sushi Co (Dalston ) Ltd<br>         <b>Location:</b> Dalston (E8 2JS)<br>         <b>Date Received:</b> 07/10/2026<br><b>Last Date of Representation:</b> 04/11/2026<br><b>Status:</b> Pending<br>         <hr style="border: 0; border-top: 1px solid #eee; margin: 8px 0;">          <b>Activities:</b> Late Night Refreshment<br>                   <details style="margin-top: 8px; color: #444;">             <summary style="cursor: pointer; font-weight: bold; color: #0066cc;">Read full legal notice</summary>             <div style="margin-top: 6px; font-size: 12px; color: #333;">Application for a premises licence for late night refreshment from 23:00 to 03:00am Mon to Sun.</div>         </details>     </div>     </div>`)[0];
+                popup_73f231b8a0a135de498a544bd8781948.setContent(html_6e8c600b8fc3c54fdb7d90ff1087583e);
+            
+        
+
+        circle_marker_d2fe81843526767be1370d30f1892e92.bindPopup(popup_73f231b8a0a135de498a544bd8781948)
+        ;
+
+        
+    
+    
+            circle_marker_d2fe81843526767be1370d30f1892e92.bindTooltip(
+                `<div>
+                     The Sushi Co-Dalston (New Licence)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_28d940afaadf32b24f5b9d1a1584f91a = L.circleMarker(
+                [51.556236, -0.074222],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 2}
+            ).addTo(map_25190df1358c6bb87431027b62327497);
+        
+    
+        var popup_fb173202d0ee645da3db9064d58aac8c = L.popup({
+  "maxWidth": 360,
+});
+
+        
+            
+                var html_dcb82c4d7cddbb35b3143b88f8727315 = $(`<div id="html_dcb82c4d7cddbb35b3143b88f8727315" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial, sans-serif; font-size: 13px; line-height: 1.45; max-height: 270px; overflow-y: auto; padding-right: 4px;">         <div style="font-size: 15px; font-weight: bold; color: #111;">Duzce Traditional Turkish Coffee House</div>         <div style="color: blue; font-weight: bold; margin-bottom: 8px;">Variation (Hours/Terms)</div>          <b>Applicant:</b> Mr Talat Ozcan<br>         <b>Location:</b> Stoke Newington (N16 7UY)<br>         <b>Date Received:</b> 08/10/2026<br><b>Last Date of Representation:</b> 03/12/2026<br><b>Status:</b> Pending<br>         <hr style="border: 0; border-top: 1px solid #eee; margin: 8px 0;">          <b>Activities:</b> Alcohol<br>                   <details style="margin-top: 8px; color: #444;">             <summary style="cursor: pointer; font-weight: bold; color: #0066cc;">Read full legal notice</summary>             <div style="margin-top: 6px; font-size: 12px; color: #333;">Application for a variation of premises to remove condition 19 " All alcohol shall be ancillary to the operation of the premises as a Restaurant. Alcohol may only be supplied with a substantial food order".</div>         </details>     </div>     </div>`)[0];
+                popup_fb173202d0ee645da3db9064d58aac8c.setContent(html_dcb82c4d7cddbb35b3143b88f8727315);
+            
+        
+
+        circle_marker_28d940afaadf32b24f5b9d1a1584f91a.bindPopup(popup_fb173202d0ee645da3db9064d58aac8c)
+        ;
+
+        
+    
+    
+            circle_marker_28d940afaadf32b24f5b9d1a1584f91a.bindTooltip(
+                `<div>
+                     Duzce Traditional Turkish Coffee House (Variation (Hours/Terms))
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e77a7e862456a77aa0eeed0391a248fc = L.circleMarker(
+                [51.54607, -0.055469],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 2}
+            ).addTo(map_25190df1358c6bb87431027b62327497);
+        
+    
+        var popup_2053e52c17ad32050100b10956c61d1f = L.popup({
+  "maxWidth": 360,
+});
+
+        
+            
+                var html_d0474b09fa27a7a6a99cc1314bec5060 = $(`<div id="html_d0474b09fa27a7a6a99cc1314bec5060" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial, sans-serif; font-size: 13px; line-height: 1.45; max-height: 270px; overflow-y: auto; padding-right: 4px;">         <div style="font-size: 15px; font-weight: bold; color: #111;">Hackney Empire</div>         <div style="color: blue; font-weight: bold; margin-bottom: 8px;">Variation (Hours/Terms)</div>          <b>Applicant:</b> Hackney Empire Ltd<br>         <b>Location:</b> Hackney Central (E8 1EJ)<br>         <b>Date Received:</b> 14/10/2026<br><b>Last Date of Representation:</b> 11/11/2026<br><b>Status:</b> Approved<br>         <hr style="border: 0; border-top: 1px solid #eee; margin: 8px 0;">          <b>Activities:</b> Alcohol (On & Off Premises), Recorded Music, Late Night Refreshment<br>         <b>Hours Mentioned:</b> 10:00 to 00:00, 23:00 to 00:00<br>          <details style="margin-top: 8px; color: #444;">             <summary style="cursor: pointer; font-weight: bold; color: #0066cc;">Read full legal notice</summary>             <div style="margin-top: 6px; font-size: 12px; color: #333;">Application for a variation of premises licence include Harold Pinter Room within the licence for recorded music and to authorise sale by retail of alcohol for consumption on and off the premises from 10:00 to 00:00 Sun to Thur and from 10:00 to 02:00am Fri and Sat and late night refreshment from 23:00 to 00:00 Sun to Thur and from 23:00 to 02:00am Fri and Sat.</div>         </details>     </div>     </div>`)[0];
+                popup_2053e52c17ad32050100b10956c61d1f.setContent(html_d0474b09fa27a7a6a99cc1314bec5060);
+            
+        
+
+        circle_marker_e77a7e862456a77aa0eeed0391a248fc.bindPopup(popup_2053e52c17ad32050100b10956c61d1f)
+        ;
+
+        
+    
+    
+            circle_marker_e77a7e862456a77aa0eeed0391a248fc.bindTooltip(
+                `<div>
+                     Hackney Empire (Variation (Hours/Terms))
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_915d8feade0059ce1563b4d9388ed47b = L.circleMarker(
+                [51.555155, -0.055082],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 2}
+            ).addTo(map_25190df1358c6bb87431027b62327497);
+        
+    
+        var popup_e71911e5dd42d13db72b8a252800af72 = L.popup({
+  "maxWidth": 360,
+});
+
+        
+            
+                var html_8bf7e0f679d693b2aa7cfde3637dc9b2 = $(`<div id="html_8bf7e0f679d693b2aa7cfde3637dc9b2" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial, sans-serif; font-size: 13px; line-height: 1.45; max-height: 270px; overflow-y: auto; padding-right: 4px;">         <div style="font-size: 15px; font-weight: bold; color: #111;">177 Lower Clapton Road</div>         <div style="color: green; font-weight: bold; margin-bottom: 8px;">New Licence</div>          <b>Applicant:</b> Nekalya Murugathasan<br>         <b>Location:</b> Hackney Downs (E5 8EQ)<br>         <b>Date Received:</b> 15/10/2026<br><b>Last Date of Representation:</b> 12/11/2026<br><b>Status:</b> Approved<br>         <hr style="border: 0; border-top: 1px solid #eee; margin: 8px 0;">          <b>Activities:</b> Alcohol (Off-Sales)<br>         <b>Hours Mentioned:</b> 07:00 to 23:00<br>          <details style="margin-top: 8px; color: #444;">             <summary style="cursor: pointer; font-weight: bold; color: #0066cc;">Read full legal notice</summary>             <div style="margin-top: 6px; font-size: 12px; color: #333;">Application for a premises licence to authorise the sale by retail of alcohol for consumption off the premises from 07:00 to 23:00 Mon to Sun.</div>         </details>     </div>     </div>`)[0];
+                popup_e71911e5dd42d13db72b8a252800af72.setContent(html_8bf7e0f679d693b2aa7cfde3637dc9b2);
+            
+        
+
+        circle_marker_915d8feade0059ce1563b4d9388ed47b.bindPopup(popup_e71911e5dd42d13db72b8a252800af72)
+        ;
+
+        
+    
+    
+            circle_marker_915d8feade0059ce1563b4d9388ed47b.bindTooltip(
+                `<div>
+                     177 Lower Clapton Road (New Licence)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e715c1de7aa5da1ac3f153d09ea61713 = L.circleMarker(
+                [51.543611, -0.076457],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 2}
+            ).addTo(map_25190df1358c6bb87431027b62327497);
+        
+    
+        var popup_528cbbd58654a3c6e5674c419f088f91 = L.popup({
+  "maxWidth": 360,
+});
+
+        
+            
+                var html_cc9068ce593b2ddfc563a2f3819f351c = $(`<div id="html_cc9068ce593b2ddfc563a2f3819f351c" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial, sans-serif; font-size: 13px; line-height: 1.45; max-height: 270px; overflow-y: auto; padding-right: 4px;">         <div style="font-size: 15px; font-weight: bold; color: #111;">485-489 Kingsland Road</div>         <div style="color: green; font-weight: bold; margin-bottom: 8px;">New Licence</div>          <b>Applicant:</b> Genielle Hall<br>         <b>Location:</b> De Beauvoir (E8 4AU)<br>         <b>Date Received:</b> 16/10/2026<br><b>Last Date of Representation:</b> 16/11/2026<br><b>Status:</b> Pending<br>         <hr style="border: 0; border-top: 1px solid #eee; margin: 8px 0;">          <b>Activities:</b> Alcohol (On & Off Premises), Recorded Music, Live Music<br>         <b>Hours Mentioned:</b> 12:00 to 21:00, 12:00 to 22:00, 12:00 to 20:00<br>          <details style="margin-top: 8px; color: #444;">             <summary style="cursor: pointer; font-weight: bold; color: #0066cc;">Read full legal notice</summary>             <div style="margin-top: 6px; font-size: 12px; color: #333;">Application for a premises licence for live music, recorded music and to authorise sale by retail of alcohol for consumption on and off the premises from 12:00 to 21:00 Tue to Thur, 12:00 to 22:00 Fri and Sat and from 12:00 to 20:00 Sun.</div>         </details>     </div>     </div>`)[0];
+                popup_528cbbd58654a3c6e5674c419f088f91.setContent(html_cc9068ce593b2ddfc563a2f3819f351c);
+            
+        
+
+        circle_marker_e715c1de7aa5da1ac3f153d09ea61713.bindPopup(popup_528cbbd58654a3c6e5674c419f088f91)
+        ;
+
+        
+    
+    
+            circle_marker_e715c1de7aa5da1ac3f153d09ea61713.bindTooltip(
+                `<div>
+                     485-489 Kingsland Road (New Licence)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0f59f46b4c6132f59ac59bf1410b1f97 = L.circleMarker(
+                [51.539399, -0.056647],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 2}
+            ).addTo(map_25190df1358c6bb87431027b62327497);
+        
+    
+        var popup_4fb39ac2e2c9f461b06405bdc0d7bd84 = L.popup({
+  "maxWidth": 360,
+});
+
+        
+            
+                var html_0b4dbd75a4f3d2ae9e48621b6123d079 = $(`<div id="html_0b4dbd75a4f3d2ae9e48621b6123d079" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial, sans-serif; font-size: 13px; line-height: 1.45; max-height: 270px; overflow-y: auto; padding-right: 4px;">         <div style="font-size: 15px; font-weight: bold; color: #111;">The Dolphin</div>         <div style="color: red; font-weight: bold; margin-bottom: 8px;">Licence Review</div>          <b>Applicant:</b> The Metropolitan Police<br>         <b>Location:</b> London Fields (E8 3RH)<br>         <b>Date Received:</b> 19/10/2026<br><b>Last Date of Representation:</b> 16/11/2026<br><b>Status:</b> Pending<br>         <hr style="border: 0; border-top: 1px solid #eee; margin: 8px 0;">          <b>Activities:</b> Licence Review Hearing<br>                   <details style="margin-top: 8px; color: #444;">             <summary style="cursor: pointer; font-weight: bold; color: #0066cc;">Read full legal notice</summary>             <div style="margin-top: 6px; font-size: 12px; color: #333;">Application to review the premises licence on the grounds of the prevention of crime and disorder and public safety.</div>         </details>     </div>     </div>`)[0];
+                popup_4fb39ac2e2c9f461b06405bdc0d7bd84.setContent(html_0b4dbd75a4f3d2ae9e48621b6123d079);
+            
+        
+
+        circle_marker_0f59f46b4c6132f59ac59bf1410b1f97.bindPopup(popup_4fb39ac2e2c9f461b06405bdc0d7bd84)
+        ;
+
+        
+    
+    
+            circle_marker_0f59f46b4c6132f59ac59bf1410b1f97.bindTooltip(
+                `<div>
+                     The Dolphin (Licence Review)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ca406e2d0bfb3eeb4f3eb8ad9ef69163 = L.circleMarker(
+                [51.543331, -0.075849],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 2}
+            ).addTo(map_25190df1358c6bb87431027b62327497);
+        
+    
+        var popup_f5863cb60018e89a4a7ec9cd2a191595 = L.popup({
+  "maxWidth": 360,
+});
+
+        
+            
+                var html_58f61038c8864e40fa801e9a7fe31ccf = $(`<div id="html_58f61038c8864e40fa801e9a7fe31ccf" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial, sans-serif; font-size: 13px; line-height: 1.45; max-height: 270px; overflow-y: auto; padding-right: 4px;">         <div style="font-size: 15px; font-weight: bold; color: #111;">Brilliant Corners</div>         <div style="color: blue; font-weight: bold; margin-bottom: 8px;">Variation (Hours/Terms)</div>          <b>Applicant:</b> Harold Hill Limited<br>         <b>Location:</b> London Fields (E8 4AE)<br>         <b>Date Received:</b> 20/10/2026<br><b>Last Date of Representation:</b> 17/11/2026<br><b>Status:</b> Pending<br>         <hr style="border: 0; border-top: 1px solid #eee; margin: 8px 0;">          <b>Activities:</b> Alcohol, Recorded Music<br>         <b>Hours Mentioned:</b> 23:30 to 01:30<br>          <details style="margin-top: 8px; color: #444;">             <summary style="cursor: pointer; font-weight: bold; color: #0066cc;">Read full legal notice</summary>             <div style="margin-top: 6px; font-size: 12px; color: #333;">Application for a variation of premises licence to extend recorded music from 10:00 to 01:00am Wed and from 10:00 to 02:00am Thur to Sat and sale by retail of alcohol from 10:00 to 00:30am Wed and from 10:00 to 01:30am Thur to Sat, remove condition 18 and 11, to amend condition 29 for late entry from 23:30 to 01:30, condition 32 increase capacity from 100 to 120, condition 27 to increase patrons outside from 8 to 12, condition 19 be amended so that the availability of substantial food is no longer required, condition 23 be amended to adopt a disturbance/nuisance-based noise standard in place of the current inaudibility standard, condition 30 be amended so that the SIA-registered door supervision required on Fridays and Saturdays applies from 23:00 rather than 21:00 and amend condition 31.</div>         </details>     </div>     </div>`)[0];
+                popup_f5863cb60018e89a4a7ec9cd2a191595.setContent(html_58f61038c8864e40fa801e9a7fe31ccf);
+            
+        
+
+        circle_marker_ca406e2d0bfb3eeb4f3eb8ad9ef69163.bindPopup(popup_f5863cb60018e89a4a7ec9cd2a191595)
+        ;
+
+        
+    
+    
+            circle_marker_ca406e2d0bfb3eeb4f3eb8ad9ef69163.bindTooltip(
+                `<div>
+                     Brilliant Corners (Variation (Hours/Terms))
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f76c2ebc33aec06e025c3794c684d97f = L.circleMarker(
+                [51.546382, -0.073297],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 2}
+            ).addTo(map_25190df1358c6bb87431027b62327497);
+        
+    
+        var popup_53aa6978ec11071cd5165a7ec296d5c3 = L.popup({
+  "maxWidth": 360,
+});
+
+        
+            
+                var html_745e8c7881f5f1dbe1df1e49fd578de2 = $(`<div id="html_745e8c7881f5f1dbe1df1e49fd578de2" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial, sans-serif; font-size: 13px; line-height: 1.45; max-height: 270px; overflow-y: auto; padding-right: 4px;">         <div style="font-size: 15px; font-weight: bold; color: #111;">The Dalston Hotel</div>         <div style="color: green; font-weight: bold; margin-bottom: 8px;">New Licence</div>          <b>Applicant:</b> Dalston Hotel Limited<br>         <b>Location:</b> Dalston (E8 3DF)<br>         <b>Date Received:</b> 22/10/2026<br><b>Last Date of Representation:</b> 14/12/2026<br><b>Status:</b> Pending<br>         <hr style="border: 0; border-top: 1px solid #eee; margin: 8px 0;">          <b>Activities:</b> Alcohol (On-Sales), Recorded Music, Live Music, Late Night Refreshment, Performance / Film / Dance<br>         <b>Hours Mentioned:</b> 10:00 to 23:00, 10:00 to 00:00, 23:00 to 00:00, 06:30 to 23:00, 06:30 to 00:00, 23:00 to 23:30, 10:00 to 23:30<br>          <details style="margin-top: 8px; color: #444;">             <summary style="cursor: pointer; font-weight: bold; color: #0066cc;">Read full legal notice</summary>             <div style="margin-top: 6px; font-size: 12px; color: #333;">Application for a premises licence for plays, films, performance of dance from 10:00 to 23:00 Sun to Thur and from 10:00 to 00:00 Fri and Sat, live music from 23:00 to 00:00 Fri and Sat, recorded music from 06:30 to 23:00 Sun to Thur and from 06:30 to 00:00 Fri and Sat, late night refreshment from 23:00 to 23:30 Sun to Thur and from 23:00 to 00:00 Fri and Sat and to authorise sale by retail of alcohol for consumption on the premises for non-residents from 10:00 to 23:30 Sun to Thur and from 10:00 to 00:00 Fri and Sat and 24 hours for hotel residents.</div>         </details>     </div>     </div>`)[0];
+                popup_53aa6978ec11071cd5165a7ec296d5c3.setContent(html_745e8c7881f5f1dbe1df1e49fd578de2);
+            
+        
+
+        circle_marker_f76c2ebc33aec06e025c3794c684d97f.bindPopup(popup_53aa6978ec11071cd5165a7ec296d5c3)
+        ;
+
+        
+    
+    
+            circle_marker_f76c2ebc33aec06e025c3794c684d97f.bindTooltip(
+                `<div>
+                     The Dalston Hotel (New Licence)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b8915ff90fdec2f3f61984dd2eb3a5c1 = L.circleMarker(
+                [51.555661, -0.066067],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 2}
+            ).addTo(map_25190df1358c6bb87431027b62327497);
+        
+    
+        var popup_b3f08f3e1b95a8bc2193614df94141a9 = L.popup({
+  "maxWidth": 360,
+});
+
+        
+            
+                var html_4f7b513e83709e4b3776bce38c8ead3f = $(`<div id="html_4f7b513e83709e4b3776bce38c8ead3f" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial, sans-serif; font-size: 13px; line-height: 1.45; max-height: 270px; overflow-y: auto; padding-right: 4px;">         <div style="font-size: 15px; font-weight: bold; color: #111;">Maple path food store</div>         <div style="color: green; font-weight: bold; margin-bottom: 8px;">New Licence</div>          <b>Applicant:</b> Maple Path Food Store LTD<br>         <b>Location:</b> Hackney Downs (E5 8QJ)<br>         <b>Date Received:</b> 23/10/2026<br><b>Last Date of Representation:</b> 23/11/2026<br><b>Status:</b> Pending<br>         <hr style="border: 0; border-top: 1px solid #eee; margin: 8px 0;">          <b>Activities:</b> Alcohol (On-Sales), Recorded Music<br>         <b>Hours Mentioned:</b> 07:00 to 23:00, 09:00 to 22:00<br>          <details style="margin-top: 8px; color: #444;">             <summary style="cursor: pointer; font-weight: bold; color: #0066cc;">Read full legal notice</summary>             <div style="margin-top: 6px; font-size: 12px; color: #333;">Application for a premises licence for recorded music from 07:00 to 23:00 Mon to Sun and to authorise sale by retail of alcohol for consumption on the premises from 09:00 to 22:00 Mon to Sun.</div>         </details>     </div>     </div>`)[0];
+                popup_b3f08f3e1b95a8bc2193614df94141a9.setContent(html_4f7b513e83709e4b3776bce38c8ead3f);
+            
+        
+
+        circle_marker_b8915ff90fdec2f3f61984dd2eb3a5c1.bindPopup(popup_b3f08f3e1b95a8bc2193614df94141a9)
+        ;
+
+        
+    
+    
+            circle_marker_b8915ff90fdec2f3f61984dd2eb3a5c1.bindTooltip(
+                `<div>
+                     Maple path food store (New Licence)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c779fb24cdad8e018ec341e0df9ef5ed = L.circleMarker(
+                [51.527763, -0.076822],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 2}
+            ).addTo(map_25190df1358c6bb87431027b62327497);
+        
+    
+        var popup_227fe04fd3f2719d6c9abb981660c54c = L.popup({
+  "maxWidth": 360,
+});
+
+        
+            
+                var html_9f3d7403d614f2cc9acfbcf5612275f8 = $(`<div id="html_9f3d7403d614f2cc9acfbcf5612275f8" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial, sans-serif; font-size: 13px; line-height: 1.45; max-height: 270px; overflow-y: auto; padding-right: 4px;">         <div style="font-size: 15px; font-weight: bold; color: #111;">Tre Colori Pizzeria</div>         <div style="color: blue; font-weight: bold; margin-bottom: 8px;">Variation (Hours/Terms)</div>          <b>Applicant:</b> Tre Colori Pizzeria Ltd<br>         <b>Location:</b> Hoxton East and Shoreditch (E2 7NX)<br>         <b>Date Received:</b> 27/10/2026<br><b>Last Date of Representation:</b> 24/11/2026<br><b>Status:</b> Pending<br>         <hr style="border: 0; border-top: 1px solid #eee; margin: 8px 0;">          <b>Activities:</b> Late Night Refreshment<br>                   <details style="margin-top: 8px; color: #444;">             <summary style="cursor: pointer; font-weight: bold; color: #0066cc;">Read full legal notice</summary>             <div style="margin-top: 6px; font-size: 12px; color: #333;">Application for a variation of premises licence to include late night refreshment from 23:00 to 02:00am Thur to Sun.</div>         </details>     </div>     </div>`)[0];
+                popup_227fe04fd3f2719d6c9abb981660c54c.setContent(html_9f3d7403d614f2cc9acfbcf5612275f8);
+            
+        
+
+        circle_marker_c779fb24cdad8e018ec341e0df9ef5ed.bindPopup(popup_227fe04fd3f2719d6c9abb981660c54c)
+        ;
+
+        
+    
+    
+            circle_marker_c779fb24cdad8e018ec341e0df9ef5ed.bindTooltip(
+                `<div>
+                     Tre Colori Pizzeria (Variation (Hours/Terms))
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_946453fbbcb62ce3decd13e9982ad725 = L.circleMarker(
+                [51.547327, -0.05318],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 2}
+            ).addTo(map_25190df1358c6bb87431027b62327497);
+        
+    
+        var popup_392931d2c9fc9ba05056fe34fc56b797 = L.popup({
+  "maxWidth": 360,
+});
+
+        
+            
+                var html_e8ed1492326c2c1247adeb3637654cc2 = $(`<div id="html_e8ed1492326c2c1247adeb3637654cc2" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial, sans-serif; font-size: 13px; line-height: 1.45; max-height: 270px; overflow-y: auto; padding-right: 4px;">         <div style="font-size: 15px; font-weight: bold; color: #111;">Dub Pan</div>         <div style="color: green; font-weight: bold; margin-bottom: 8px;">New Licence</div>          <b>Applicant:</b> Blue Flame Jerk Limited<br>         <b>Location:</b> Hackney Central (E8 1DU)<br>         <b>Date Received:</b> 28/10/2026<br><b>Last Date of Representation:</b> 25/11/2026<br><b>Status:</b> Pending<br>         <hr style="border: 0; border-top: 1px solid #eee; margin: 8px 0;">          <b>Activities:</b> Alcohol (On & Off Premises), Recorded Music, Late Night Refreshment<br>         <b>Hours Mentioned:</b> 11:00 to 23:00<br>          <details style="margin-top: 8px; color: #444;">             <summary style="cursor: pointer; font-weight: bold; color: #0066cc;">Read full legal notice</summary>             <div style="margin-top: 6px; font-size: 12px; color: #333;">Application for a premises licence for recorded music and to authorise sale by retail of alcohol for consumption on and off the premises from 11:00 to 23:00 Sun to Thur and from 11:00 to 02:00am Fri and Sat, late night refreshment from 23:00 to 02:00am Fri and Sat.</div>         </details>     </div>     </div>`)[0];
+                popup_392931d2c9fc9ba05056fe34fc56b797.setContent(html_e8ed1492326c2c1247adeb3637654cc2);
+            
+        
+
+        circle_marker_946453fbbcb62ce3decd13e9982ad725.bindPopup(popup_392931d2c9fc9ba05056fe34fc56b797)
+        ;
+
+        
+    
+    
+            circle_marker_946453fbbcb62ce3decd13e9982ad725.bindTooltip(
+                `<div>
+                     Dub Pan (New Licence)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_796426f876f55ff91a902089cd12f693 = L.circleMarker(
+                [51.546527, -0.054858],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 2}
+            ).addTo(map_25190df1358c6bb87431027b62327497);
+        
+    
+        var popup_cb38ede5b48b29c36148642119a15562 = L.popup({
+  "maxWidth": 360,
+});
+
+        
+            
+                var html_b9e7dd7fa21acd5a680a133e3a3a01d0 = $(`<div id="html_b9e7dd7fa21acd5a680a133e3a3a01d0" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial, sans-serif; font-size: 13px; line-height: 1.45; max-height: 270px; overflow-y: auto; padding-right: 4px;">         <div style="font-size: 15px; font-weight: bold; color: #111;">Breadstall Pizza</div>         <div style="color: green; font-weight: bold; margin-bottom: 8px;">New Licence</div>          <b>Applicant:</b> Breadstall Pizza Limited<br>         <b>Location:</b> Hackney Central (E8 1HA)<br>         <b>Date Received:</b> 29/10/2026<br><b>Last Date of Representation:</b> 26/11/2026<br><b>Status:</b> Pending<br>         <hr style="border: 0; border-top: 1px solid #eee; margin: 8px 0;">          <b>Activities:</b> Alcohol (On & Off Premises), Late Night Refreshment<br>         <b>Hours Mentioned:</b> 23:00 to 23:30, 08:00 to 23:00, 08:00 to 00:00, 10:00 to 22:30<br>          <details style="margin-top: 8px; color: #444;">             <summary style="cursor: pointer; font-weight: bold; color: #0066cc;">Read full legal notice</summary>             <div style="margin-top: 6px; font-size: 12px; color: #333;">Application for a premises licence for late night refreshment from 23:00 to 23:30 Mon to Thur and from 23:00 to 00:30am Fri and Sat and to authorise sale by retail of alcohol for consumption on and off the premises from 08:00 to 23:00 Mon to Thur, 08:00 to 00:00 Fri and Sat and from 10:00 to 22:30 Sun.</div>         </details>     </div>     </div>`)[0];
+                popup_cb38ede5b48b29c36148642119a15562.setContent(html_b9e7dd7fa21acd5a680a133e3a3a01d0);
+            
+        
+
+        circle_marker_796426f876f55ff91a902089cd12f693.bindPopup(popup_cb38ede5b48b29c36148642119a15562)
+        ;
+
+        
+    
+    
+            circle_marker_796426f876f55ff91a902089cd12f693.bindTooltip(
+                `<div>
+                     Breadstall Pizza (New Licence)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_74e56b28ff4f32f2512d4c0520a5d322 = L.circleMarker(
+                [51.527763, -0.076822],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 2}
+            ).addTo(map_25190df1358c6bb87431027b62327497);
+        
+    
+        var popup_cb1edeb7ad2a9b013e095c33ab0c780b = L.popup({
+  "maxWidth": 360,
+});
+
+        
+            
+                var html_687e6676f368449eb5e601855c1ee14e = $(`<div id="html_687e6676f368449eb5e601855c1ee14e" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial, sans-serif; font-size: 13px; line-height: 1.45; max-height: 270px; overflow-y: auto; padding-right: 4px;">         <div style="font-size: 15px; font-weight: bold; color: #111;">Shoreditch Food & Wine</div>         <div style="color: red; font-weight: bold; margin-bottom: 8px;">Licence Review</div>          <b>Applicant:</b> Metropolitan Police<br>         <b>Location:</b> Hoxton East and Shoreditch (E2 7NX)<br>         <b>Date Received:</b> 29/10/2026<br><b>Last Date of Representation:</b> 05/11/2026<br><b>Status:</b> Pending<br>         <hr style="border: 0; border-top: 1px solid #eee; margin: 8px 0;">          <b>Activities:</b> Licence Review Hearing<br>                   <details style="margin-top: 8px; color: #444;">             <summary style="cursor: pointer; font-weight: bold; color: #0066cc;">Read full legal notice</summary>             <div style="margin-top: 6px; font-size: 12px; color: #333;">Notice of review under section 167 of the Licensing Act 2003 following the closure order under Section 80 of the Anti-social Behaviour, Crime and Policing Act 2014.</div>         </details>     </div>     </div>`)[0];
+                popup_cb1edeb7ad2a9b013e095c33ab0c780b.setContent(html_687e6676f368449eb5e601855c1ee14e);
+            
+        
+
+        circle_marker_74e56b28ff4f32f2512d4c0520a5d322.bindPopup(popup_cb1edeb7ad2a9b013e095c33ab0c780b)
+        ;
+
+        
+    
+    
+            circle_marker_74e56b28ff4f32f2512d4c0520a5d322.bindTooltip(
+                `<div>
+                     Shoreditch Food & Wine (Licence Review)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9608ec415cb5e2ce4212266ce4bc8688 = L.circleMarker(
+                [51.554861, -0.08911],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 2}
+            ).addTo(map_25190df1358c6bb87431027b62327497);
+        
+    
+        var popup_320b9505319df58808b7c63b7ef1e7e4 = L.popup({
+  "maxWidth": 360,
+});
+
+        
+            
+                var html_3ce27b7a19f43611500ff553301a634b = $(`<div id="html_3ce27b7a19f43611500ff553301a634b" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial, sans-serif; font-size: 13px; line-height: 1.45; max-height: 270px; overflow-y: auto; padding-right: 4px;">         <div style="font-size: 15px; font-weight: bold; color: #111;">Nakfa</div>         <div style="color: green; font-weight: bold; margin-bottom: 8px;">New Licence</div>          <b>Applicant:</b> Nakfa Restaurant & Bar Ltd<br>         <b>Location:</b> Clissold (N16 9EH)<br>         <b>Date Received:</b> 04/11/2026<br><b>Last Date of Representation:</b> 15/12/2026<br><b>Status:</b> Pending<br>         <hr style="border: 0; border-top: 1px solid #eee; margin: 8px 0;">          <b>Activities:</b> Alcohol (On-Sales), Recorded Music, Live Music, Late Night Refreshment<br>         <b>Hours Mentioned:</b> 23:00 to 00:00, 12:00 to 00:00<br>          <details style="margin-top: 8px; color: #444;">             <summary style="cursor: pointer; font-weight: bold; color: #0066cc;">Read full legal notice</summary>             <div style="margin-top: 6px; font-size: 12px; color: #333;">Application for a premises licence for live music, recorded music, late night refreshment for 23:00 to 00:00 Sun to Thur and from 23:00 to 04:00am Fri and Sat and to authorise the sale by retail of alcohol for consumption on the premises from 12:00 to 00:00 Sun to Thur and from 12:00 to 04:00am Fri and Sat.</div>         </details>     </div>     </div>`)[0];
+                popup_320b9505319df58808b7c63b7ef1e7e4.setContent(html_3ce27b7a19f43611500ff553301a634b);
+            
+        
+
+        circle_marker_9608ec415cb5e2ce4212266ce4bc8688.bindPopup(popup_320b9505319df58808b7c63b7ef1e7e4)
+        ;
+
+        
+    
+    
+            circle_marker_9608ec415cb5e2ce4212266ce4bc8688.bindTooltip(
+                `<div>
+                     Nakfa (New Licence)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9fe6a13a540f1f578ca0512749e1252a = L.circleMarker(
+                [51.526009, -0.082303],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 2}
+            ).addTo(map_25190df1358c6bb87431027b62327497);
+        
+    
+        var popup_76ff73133a2e8235132c5021c579a5f0 = L.popup({
+  "maxWidth": 360,
+});
+
+        
+            
+                var html_a0741222e1637c776593ee56e11e054c = $(`<div id="html_a0741222e1637c776593ee56e11e054c" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial, sans-serif; font-size: 13px; line-height: 1.45; max-height: 270px; overflow-y: auto; padding-right: 4px;">         <div style="font-size: 15px; font-weight: bold; color: #111;">Asase Cocktail Bar</div>         <div style="color: blue; font-weight: bold; margin-bottom: 8px;">Variation (Hours/Terms)</div>          <b>Applicant:</b> Dev Siva Kumar<br>         <b>Location:</b> Hoxton East and Shoreditch (EC2A 3DU)<br>         <b>Date Received:</b> 04/11/2026<br><b>Last Date of Representation:</b> 02/12/2026<br><b>Status:</b> Pending<br>         <hr style="border: 0; border-top: 1px solid #eee; margin: 8px 0;">          <b>Activities:</b> Alcohol, Recorded Music, Late Night Refreshment<br>                   <details style="margin-top: 8px; color: #444;">             <summary style="cursor: pointer; font-weight: bold; color: #0066cc;">Read full legal notice</summary>             <div style="margin-top: 6px; font-size: 12px; color: #333;">Application for a variation of premises licence to remove recorded music, extend late night refreshment till 01:00am Fri and Sat and sale by retail of alcohol till 00:30am Fri and Sat.</div>         </details>     </div>     </div>`)[0];
+                popup_76ff73133a2e8235132c5021c579a5f0.setContent(html_a0741222e1637c776593ee56e11e054c);
+            
+        
+
+        circle_marker_9fe6a13a540f1f578ca0512749e1252a.bindPopup(popup_76ff73133a2e8235132c5021c579a5f0)
+        ;
+
+        
+    
+    
+            circle_marker_9fe6a13a540f1f578ca0512749e1252a.bindTooltip(
+                `<div>
+                     Asase Cocktail Bar (Variation (Hours/Terms))
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5a895427d350dd9cd9a05178e362908d = L.circleMarker(
+                [51.559197, -0.074415],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 2}
+            ).addTo(map_25190df1358c6bb87431027b62327497);
+        
+    
+        var popup_65b0b7070806fc204205e2b0fb991121 = L.popup({
+  "maxWidth": 360,
+});
+
+        
+            
+                var html_24e7d94d9bd96a6f173c0a44f91979d1 = $(`<div id="html_24e7d94d9bd96a6f173c0a44f91979d1" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial, sans-serif; font-size: 13px; line-height: 1.45; max-height: 270px; overflow-y: auto; padding-right: 4px;">         <div style="font-size: 15px; font-weight: bold; color: #111;">57 Stoke Newington High Street, Basement</div>         <div style="color: blue; font-weight: bold; margin-bottom: 8px;">Variation (Hours/Terms)</div>          <b>Applicant:</b> Kemal Mehmet<br>         <b>Location:</b> Stoke Newington (N16 8EL)<br>         <b>Date Received:</b> 05/11/2026<br><b>Last Date of Representation:</b> 02/12/2026<br><b>Status:</b> Pending<br>         <hr style="border: 0; border-top: 1px solid #eee; margin: 8px 0;">          <b>Activities:</b> Alcohol (On & Off Premises), Recorded Music<br>                   <details style="margin-top: 8px; color: #444;">             <summary style="cursor: pointer; font-weight: bold; color: #0066cc;">Read full legal notice</summary>             <div style="margin-top: 6px; font-size: 12px; color: #333;">Application for a variation of premises licence to extend recorded music and saly be retail for alcohol for on and off the premises until 02:00am Thur to Sat.</div>         </details>     </div>     </div>`)[0];
+                popup_65b0b7070806fc204205e2b0fb991121.setContent(html_24e7d94d9bd96a6f173c0a44f91979d1);
+            
+        
+
+        circle_marker_5a895427d350dd9cd9a05178e362908d.bindPopup(popup_65b0b7070806fc204205e2b0fb991121)
+        ;
+
+        
+    
+    
+            circle_marker_5a895427d350dd9cd9a05178e362908d.bindTooltip(
+                `<div>
+                     57 Stoke Newington High Street, Basement (Variation (Hours/Terms))
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2b45b42dcd6e509cd711c3f97316e2ba = L.circleMarker(
+                [51.561267, -0.098753],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 2}
+            ).addTo(map_25190df1358c6bb87431027b62327497);
+        
+    
+        var popup_d865d005187218e88682cca599a85c8e = L.popup({
+  "maxWidth": 360,
+});
+
+        
+            
+                var html_5ed897c08de6101d747e31da647d7ead = $(`<div id="html_5ed897c08de6101d747e31da647d7ead" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial, sans-serif; font-size: 13px; line-height: 1.45; max-height: 270px; overflow-y: auto; padding-right: 4px;">         <div style="font-size: 15px; font-weight: bold; color: #111;">Yildiz</div>         <div style="color: blue; font-weight: bold; margin-bottom: 8px;">Variation (Hours/Terms)</div>          <b>Applicant:</b> Mr Ersoy Ince<br>         <b>Location:</b> Brownswood (N4 2JS)<br>         <b>Date Received:</b> 05/11/2026<br><b>Status:</b> Pending<br>         <hr style="border: 0; border-top: 1px solid #eee; margin: 8px 0;">          <b>Activities:</b> See notice below<br>                   <details style="margin-top: 8px; color: #444;">             <summary style="cursor: pointer; font-weight: bold; color: #0066cc;">Read full legal notice</summary>             <div style="margin-top: 6px; font-size: 12px; color: #333;">Application for a minor variation to remove non-standard hours to avoid paying levy.</div>         </details>     </div>     </div>`)[0];
+                popup_d865d005187218e88682cca599a85c8e.setContent(html_5ed897c08de6101d747e31da647d7ead);
+            
+        
+
+        circle_marker_2b45b42dcd6e509cd711c3f97316e2ba.bindPopup(popup_d865d005187218e88682cca599a85c8e)
+        ;
+
+        
+    
+    
+            circle_marker_2b45b42dcd6e509cd711c3f97316e2ba.bindTooltip(
+                `<div>
+                     Yildiz (Variation (Hours/Terms))
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ca727195a822f2d8d4d2cc184cc65153 = L.circleMarker(
+                [51.550984, -0.074805],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 2}
+            ).addTo(map_25190df1358c6bb87431027b62327497);
+        
+    
+        var popup_1d852f6e2cef0d64746512907626f8ae = L.popup({
+  "maxWidth": 360,
+});
+
+        
+            
+                var html_3187dbcfbfe4068a15daa961b95062b8 = $(`<div id="html_3187dbcfbfe4068a15daa961b95062b8" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial, sans-serif; font-size: 13px; line-height: 1.45; max-height: 270px; overflow-y: auto; padding-right: 4px;">         <div style="font-size: 15px; font-weight: bold; color: #111;">Latino Hits</div>         <div style="color: green; font-weight: bold; margin-bottom: 8px;">New Licence</div>          <b>Applicant:</b> Periton Ltd<br>         <b>Location:</b> Shacklewell (N16 7XN)<br>         <b>Date Received:</b> 07/11/2026<br><b>Last Date of Representation:</b> 05/12/2026<br><b>Status:</b> Pending<br>         <hr style="border: 0; border-top: 1px solid #eee; margin: 8px 0;">          <b>Activities:</b> Alcohol (On & Off Premises), Recorded Music, Late Night Refreshment<br>         <b>Hours Mentioned:</b> 23:00 to 23:30, 11:00 to 23:30<br>          <details style="margin-top: 8px; color: #444;">             <summary style="cursor: pointer; font-weight: bold; color: #0066cc;">Read full legal notice</summary>             <div style="margin-top: 6px; font-size: 12px; color: #333;">Application for a premises licence for recorded music, late night refreshment from 23:00 to 23:30 Sun to Thur and from 23:00 to 02:30am Fri and Sat and to authorise sale by retail of alcohol for consumption on and off the premises from 11:00 to 23:30 Sun to Thur and from 11:00 to 02:30am Fri and Sat.</div>         </details>     </div>     </div>`)[0];
+                popup_1d852f6e2cef0d64746512907626f8ae.setContent(html_3187dbcfbfe4068a15daa961b95062b8);
+            
+        
+
+        circle_marker_ca727195a822f2d8d4d2cc184cc65153.bindPopup(popup_1d852f6e2cef0d64746512907626f8ae)
+        ;
+
+        
+    
+    
+            circle_marker_ca727195a822f2d8d4d2cc184cc65153.bindTooltip(
+                `<div>
+                     Latino Hits (New Licence)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fc156c6ab2ece652afc25e4cd7272505 = L.circleMarker(
+                [51.524559, -0.083243],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 2}
+            ).addTo(map_25190df1358c6bb87431027b62327497);
+        
+    
+        var popup_0545283fc9581b4a1f3f1ec168c503e6 = L.popup({
+  "maxWidth": 360,
+});
+
+        
+            
+                var html_8bdf1a8e6bb246511bf481f113f7241f = $(`<div id="html_8bdf1a8e6bb246511bf481f113f7241f" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial, sans-serif; font-size: 13px; line-height: 1.45; max-height: 270px; overflow-y: auto; padding-right: 4px;">         <div style="font-size: 15px; font-weight: bold; color: #111;">St. Michaels & All Angels Church</div>         <div style="color: blue; font-weight: bold; margin-bottom: 8px;">Variation (Hours/Terms)</div>          <b>Applicant:</b> Game Face Entertainment Limited<br>         <b>Location:</b> Hoxton East and Shoreditch (EC2A 4QX)<br>         <b>Date Received:</b> 09/11/2026<br><b>Last Date of Representation:</b> 08/12/2026<br><b>Status:</b> Pending<br>         <hr style="border: 0; border-top: 1px solid #eee; margin: 8px 0;">          <b>Activities:</b> Performance / Film / Dance<br>         <b>Hours Mentioned:</b> 09:00 to 22:30, 09:00 to 23:00, 10:00 to 22:00<br>          <details style="margin-top: 8px; color: #444;">             <summary style="cursor: pointer; font-weight: bold; color: #0066cc;">Read full legal notice</summary>             <div style="margin-top: 6px; font-size: 12px; color: #333;">Application for a variation of premises licence to include films from 09:00 to 22:30 Mon to Thur, 09:00 to 23:00 Fri and Sat and from 10:00 to 22:00 Sun, to change the layout of the premises, to amend condition 13 and to vary conditions 27, 30, 31, 39 and 44.</div>         </details>     </div>     </div>`)[0];
+                popup_0545283fc9581b4a1f3f1ec168c503e6.setContent(html_8bdf1a8e6bb246511bf481f113f7241f);
+            
+        
+
+        circle_marker_fc156c6ab2ece652afc25e4cd7272505.bindPopup(popup_0545283fc9581b4a1f3f1ec168c503e6)
+        ;
+
+        
+    
+    
+            circle_marker_fc156c6ab2ece652afc25e4cd7272505.bindTooltip(
+                `<div>
+                     St. Michaels & All Angels Church (Variation (Hours/Terms))
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8383349a953b4210bd87b88e7cb4aa8d = L.circleMarker(
+                [51.540491, -0.050385],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 2}
+            ).addTo(map_25190df1358c6bb87431027b62327497);
+        
+    
+        var popup_dd340e6de6942d2630e7fe78868cf2f2 = L.popup({
+  "maxWidth": 360,
+});
+
+        
+            
+                var html_87628a57e0c9961e572368a5e84d65d9 = $(`<div id="html_87628a57e0c9961e572368a5e84d65d9" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial, sans-serif; font-size: 13px; line-height: 1.45; max-height: 270px; overflow-y: auto; padding-right: 4px;">         <div style="font-size: 15px; font-weight: bold; color: #111;">Tops Pizza</div>         <div style="color: blue; font-weight: bold; margin-bottom: 8px;">Variation (Hours/Terms)</div>          <b>Applicant:</b> Mr Kian Yazdi Nodoochani<br>         <b>Location:</b> Victoria (E9 7JA)<br>         <b>Date Received:</b> 11/11/2026<br><b>Last Date of Representation:</b> 10/12/2026<br><b>Status:</b> Pending<br>         <hr style="border: 0; border-top: 1px solid #eee; margin: 8px 0;">          <b>Activities:</b> Late Night Refreshment<br>                   <details style="margin-top: 8px; color: #444;">             <summary style="cursor: pointer; font-weight: bold; color: #0066cc;">Read full legal notice</summary>             <div style="margin-top: 6px; font-size: 12px; color: #333;">Application for a variation of premises licence to extend late night refreshment till 04:00am Mon to Sun.</div>         </details>     </div>     </div>`)[0];
+                popup_dd340e6de6942d2630e7fe78868cf2f2.setContent(html_87628a57e0c9961e572368a5e84d65d9);
+            
+        
+
+        circle_marker_8383349a953b4210bd87b88e7cb4aa8d.bindPopup(popup_dd340e6de6942d2630e7fe78868cf2f2)
+        ;
+
+        
+    
+    
+            circle_marker_8383349a953b4210bd87b88e7cb4aa8d.bindTooltip(
+                `<div>
+                     Tops Pizza (Variation (Hours/Terms))
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_efa092a6ae213c5451f73f8d8828f416 = L.circleMarker(
+                [51.543664, -0.058946],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 2}
+            ).addTo(map_25190df1358c6bb87431027b62327497);
+        
+    
+        var popup_6fba65c45e2a3168debd245e3a04cc74 = L.popup({
+  "maxWidth": 360,
+});
+
+        
+            
+                var html_3eb5775b10128ef352db663e2978a6f0 = $(`<div id="html_3eb5775b10128ef352db663e2978a6f0" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial, sans-serif; font-size: 13px; line-height: 1.45; max-height: 270px; overflow-y: auto; padding-right: 4px;">         <div style="font-size: 15px; font-weight: bold; color: #111;">Listed</div>         <div style="color: green; font-weight: bold; margin-bottom: 8px;">New Licence</div>          <b>Applicant:</b> Peter Bennett<br>         <b>Location:</b> Hackney Central (E8 3NJ)<br>         <b>Date Received:</b> 13/11/2026<br><b>Last Date of Representation:</b> 11/12/2026<br><b>Status:</b> Pending<br>         <hr style="border: 0; border-top: 1px solid #eee; margin: 8px 0;">          <b>Activities:</b> Alcohol (On & Off Premises)<br>         <b>Hours Mentioned:</b> 12:00 to 22:00<br>          <details style="margin-top: 8px; color: #444;">             <summary style="cursor: pointer; font-weight: bold; color: #0066cc;">Read full legal notice</summary>             <div style="margin-top: 6px; font-size: 12px; color: #333;">Application for a premises licence to authorise the sale by retail of alcohol for consumption on and off the premises from 12:00 to 22:00 Mon to Sun.</div>         </details>     </div>     </div>`)[0];
+                popup_6fba65c45e2a3168debd245e3a04cc74.setContent(html_3eb5775b10128ef352db663e2978a6f0);
+            
+        
+
+        circle_marker_efa092a6ae213c5451f73f8d8828f416.bindPopup(popup_6fba65c45e2a3168debd245e3a04cc74)
+        ;
+
+        
+    
+    
+            circle_marker_efa092a6ae213c5451f73f8d8828f416.bindTooltip(
+                `<div>
+                     Listed (New Licence)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5636429d2448067947aa8b594f595b1c = L.circleMarker(
+                [51.549919, -0.06419],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 2}
+            ).addTo(map_25190df1358c6bb87431027b62327497);
+        
+    
+        var popup_fdfe6291a31b9ed01cff46a047fd0e1e = L.popup({
+  "maxWidth": 360,
+});
+
+        
+            
+                var html_2792dbd6a3fa868ee748decd0f5b6286 = $(`<div id="html_2792dbd6a3fa868ee748decd0f5b6286" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial, sans-serif; font-size: 13px; line-height: 1.45; max-height: 270px; overflow-y: auto; padding-right: 4px;">         <div style="font-size: 15px; font-weight: bold; color: #111;">Casablanca Restaurant</div>         <div style="color: green; font-weight: bold; margin-bottom: 8px;">New Licence</div>          <b>Applicant:</b> Miss Giyana Cameron<br>         <b>Location:</b> Hackney Central (E8 2HS)<br>         <b>Date Received:</b> 16/11/2026<br><b>Last Date of Representation:</b> 15/12/2026<br><b>Status:</b> Pending<br>         <hr style="border: 0; border-top: 1px solid #eee; margin: 8px 0;">          <b>Activities:</b> Alcohol (On & Off Premises), Recorded Music, Live Music, Late Night Refreshment<br>         <b>Hours Mentioned:</b> 23:00 to 00:00, 12:00 to 00:00<br>          <details style="margin-top: 8px; color: #444;">             <summary style="cursor: pointer; font-weight: bold; color: #0066cc;">Read full legal notice</summary>             <div style="margin-top: 6px; font-size: 12px; color: #333;">Application for a premises licence for live music, recorded music and late night refreshment from 23:00 to 00:00 Sun to Thur and from 23:00 to 01:00am Fri and Sat and to authorise sale by retail of alcohol for consumption on and off the premises from 12:00 to 00:00 Sun to Thur and from 12:00 to 01:00am Fri and Sat</div>         </details>     </div>     </div>`)[0];
+                popup_fdfe6291a31b9ed01cff46a047fd0e1e.setContent(html_2792dbd6a3fa868ee748decd0f5b6286);
+            
+        
+
+        circle_marker_5636429d2448067947aa8b594f595b1c.bindPopup(popup_fdfe6291a31b9ed01cff46a047fd0e1e)
+        ;
+
+        
+    
+    
+            circle_marker_5636429d2448067947aa8b594f595b1c.bindTooltip(
+                `<div>
+                     Casablanca Restaurant (New Licence)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f79e3660784ca1955b01ae1515df5eee = L.circleMarker(
+                [51.531418, -0.080388],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 2}
+            ).addTo(map_25190df1358c6bb87431027b62327497);
+        
+    
+        var popup_b2559323b8f582551cdbf8368d84fe7f = L.popup({
+  "maxWidth": 360,
+});
+
+        
+            
+                var html_98e52cfcea599232db2dd8df7b570829 = $(`<div id="html_98e52cfcea599232db2dd8df7b570829" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial, sans-serif; font-size: 13px; line-height: 1.45; max-height: 270px; overflow-y: auto; padding-right: 4px;">         <div style="font-size: 15px; font-weight: bold; color: #111;">Hoxton Mini Market</div>         <div style="color: green; font-weight: bold; margin-bottom: 8px;">New Licence</div>          <b>Applicant:</b> Ugur Araz<br>         <b>Location:</b> Hoxton East and Shoreditch (N1 6PJ)<br>         <b>Date Received:</b> 18/11/2026<br><b>Last Date of Representation:</b> 16/12/2026<br><b>Status:</b> Pending<br>         <hr style="border: 0; border-top: 1px solid #eee; margin: 8px 0;">          <b>Activities:</b> Alcohol (Off-Sales)<br>         <b>Hours Mentioned:</b> 09:00 to 00:00<br>          <details style="margin-top: 8px; color: #444;">             <summary style="cursor: pointer; font-weight: bold; color: #0066cc;">Read full legal notice</summary>             <div style="margin-top: 6px; font-size: 12px; color: #333;">Application for a premises licence to authorise the sale by retail of alcohol for consumption off the premises from 09:00 to 00:00 Mon to Sun.</div>         </details>     </div>     </div>`)[0];
+                popup_b2559323b8f582551cdbf8368d84fe7f.setContent(html_98e52cfcea599232db2dd8df7b570829);
+            
+        
+
+        circle_marker_f79e3660784ca1955b01ae1515df5eee.bindPopup(popup_b2559323b8f582551cdbf8368d84fe7f)
+        ;
+
+        
+    
+    
+            circle_marker_f79e3660784ca1955b01ae1515df5eee.bindTooltip(
+                `<div>
+                     Hoxton Mini Market (New Licence)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ced37006b3ecaae829fb5fdc477083b9 = L.circleMarker(
+                [51.545214, -0.07551],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 2}
+            ).addTo(map_25190df1358c6bb87431027b62327497);
+        
+    
+        var popup_949effaac734feb21e3854964b45ef3b = L.popup({
+  "maxWidth": 360,
+});
+
+        
+            
+                var html_0e729cecf089aa2ea30bdd955f2b68df = $(`<div id="html_0e729cecf089aa2ea30bdd955f2b68df" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial, sans-serif; font-size: 13px; line-height: 1.45; max-height: 270px; overflow-y: auto; padding-right: 4px;">         <div style="font-size: 15px; font-weight: bold; color: #111;">Crown and Castle</div>         <div style="color: blue; font-weight: bold; margin-bottom: 8px;">Variation (Hours/Terms)</div>          <b>Applicant:</b> Urban Pubs & Bars 3 Limited<br>         <b>Location:</b> Dalston (E8 4AH)<br>         <b>Date Received:</b> 27/11/2026<br><b>Last Date of Representation:</b> 25/12/2026<br><b>Status:</b> Pending<br>         <hr style="border: 0; border-top: 1px solid #eee; margin: 8px 0;">          <b>Activities:</b> Alcohol, Recorded Music, Late Night Refreshment<br>                   <details style="margin-top: 8px; color: #444;">             <summary style="cursor: pointer; font-weight: bold; color: #0066cc;">Read full legal notice</summary>             <div style="margin-top: 6px; font-size: 12px; color: #333;">Application for a variation of premises licence to extend recorded music, late night refreshment and sale by retail of alcohol till 01:00am on Thur, Fri and Sat.</div>         </details>     </div>     </div>`)[0];
+                popup_949effaac734feb21e3854964b45ef3b.setContent(html_0e729cecf089aa2ea30bdd955f2b68df);
+            
+        
+
+        circle_marker_ced37006b3ecaae829fb5fdc477083b9.bindPopup(popup_949effaac734feb21e3854964b45ef3b)
+        ;
+
+        
+    
+    
+            circle_marker_ced37006b3ecaae829fb5fdc477083b9.bindTooltip(
+                `<div>
+                     Crown and Castle (Variation (Hours/Terms))
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+</script>
+</html>
