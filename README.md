@@ -2,9 +2,9 @@
 
 **[View the Live Interactive Map](https://yjm203.github.io/Hackney-Nightlife-Tracker-/)**
 
-An interactive geospatial map tracking active premises licensing applications across the London Borough of Hackney.
+An interactive geospatial map tracking active premises licensing applications across the London Borough of Hackney (**Data Snapshot: December 2026**).
 
-## Key Findings
+## Key Findings (December 2026)
 - **Scale:** Geocoded and mapped **32 of 33** active premises licensing applications across Hackney (97% geocoding match rate).
 - **Application Breakdown:** **16 New Licences** (48%), **14 Hours or Rule Changes** (42%), and **3 Licence Reviews** (9%).
 - **Nightlife Hotspots:** Activity is tightly concentrated across four core nightlife wards—**Dalston**, **London Fields**, **Hackney Central**, and **Hoxton East and Shoreditch** (5 applications each), followed by **Stoke Newington** (3).
